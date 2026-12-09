@@ -1,0 +1,17 @@
+{
+    "name": "kitty-frontend",
+    "version": "1.0.0",
+    "private": true,
+    "author": "Slava Fedorov <slava@fuodorov.ru>",
+    "dependencies": {
+        "express": "5.3.0",
+        "pug": "3.0.4"
+    },
+    "devDependencies": {
+        "@types/express": "5.0.6",
+        "typescript": "5.9.3"
+    },
+    "scripts": {
+        "build": "tsc --target es2022 --module node16 --strict --esModuleInterop --outDir dist frontend.ts"
+    }
+}

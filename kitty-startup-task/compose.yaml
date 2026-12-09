@@ -1,0 +1,24 @@
+services:
+  backend:
+    build: ./backend
+    expose:
+      - "3001"
+
+  frontend:
+    build: ./frontend
+    expose:
+      - "3000"
+    depends_on:
+      - backend
+
+  nginx:
+    build: ./nginx
+    ports:
+      - "80:80"
+    depends_on:
+      backend:
+        condition: service_started
+        restart: true
+      frontend:
+        condition: service_started
+        restart: true
